@@ -1,1 +1,35 @@
-{"name":"Flappy OFI","short_name":"Flappy OFI","start_url":".","display":"standalone","orientation":"portrait","background_color":"#fff89c","theme_color":"#fff89c","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]}
+{
+ "id": "./",
+ "name": "Flappy OFI",
+ "short_name": "Flappy OFI",
+ "lang": "pl",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#fff89c",
+ "theme_color": "#fff89c",
+ "categories": [
+  "games"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

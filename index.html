@@ -57,7 +57,7 @@ p{margin:calc(var(--u)*4) 0 calc(var(--u)*12);font-size:calc(var(--u)*16);line-h
 
 <div class="ov" id="menu"><div class="card"><img class="logo" src="logo.png" alt=""><h1>Flappy OFI</h1><p>Wybierz poziom trudności</p>
 <div class="chips"><button class="chip" data-d="0">Łatwy</button><button class="chip" data-d="1">Średni</button><button class="chip" data-d="2">Trudny</button></div>
-<button class="btn" id="go1">Zagraj</button></div></div>
+<button class="btn" id="go1">Zagraj</button><button class="btn alt" id="inst" style="display:none">Zainstaluj grę</button></div></div>
 
 <div class="ov" id="lost"><div class="card"><h1>Niestety przegrałeś</h1><p>ale możesz spróbować ponownie.</p>
 <div class="big">Wynik: <span id="lscore">0</span></div>
@@ -323,4 +323,28 @@ function draw(now){
 }
 requestAnimationFrame(draw);
 })();
-</script></body></html>
+</script><script>
+(function(){
+  if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+  var b=document.getElementById('inst'),dp=null;
+  var std=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
+  if(!b||std)return;
+  var ua=navigator.userAgent,
+      ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),
+      android=/Android/i.test(ua),
+      ff=/Firefox/i.test(ua),
+      safariMac=/Macintosh/.test(ua)&&/Safari/.test(ua)&&!/Chrome|Chromium|Edg|OPR/.test(ua)&&!ios;
+  b.style.display='block';
+  addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e});
+  addEventListener('appinstalled',function(){b.style.display='none'});
+  b.onclick=function(){
+    if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;b.style.display='none'});return}
+    if(ios)alert('Na iPhonie i iPadzie: kliknij przycisk Udostępnij (kwadrat ze strzałką), potem „Dodaj do ekranu głównego”.');
+    else if(ff&&android)alert('W Firefoksie: kliknij menu (trzy kropki), potem „Zainstaluj” albo „Dodaj do ekranu głównego”.');
+    else if(ff)alert('Firefox na komputerze nie pozwala zainstalować gry jako aplikacji. Graj w tej karcie albo dodaj stronę do zakładek (Ctrl+D).');
+    else if(safariMac)alert('W Safari na Macu: menu Plik, potem „Dodaj do Docka”.');
+    else alert('Otwórz menu przeglądarki (trzy kropki) i wybierz „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”. Na komputerze szukaj ikonki instalacji w pasku adresu.');
+  };
+})();
+</script>
+</body></html>
