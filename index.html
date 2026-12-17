@@ -96,6 +96,7 @@ var bird2=new Image();bird2.src='bird2.webp';
 var S={st:0,score:0,rec:0,master:0,newrec:0,diff:1,y:H*.42,vy:0,gap:GAPS[1],spd:SPEED[1],pipes:[]};
 var tS=0,lostShown=false,masterCard=false,tmr=null,toastT=null,scroll=0,lastNow=0,acc=0,ly=0,lvy=0,ang=0,ovAt=0;
 var OVS=['menu','lost','sheepov','master','endov','recmenu'];
+function ev(n,t){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:n,title:t,event:true})}catch(e){}}
 
 function layout(){
   var s=Math.min(innerWidth/W,innerHeight/H,1.8),w=W*s,h=H*s,d=Math.min(window.devicePixelRatio||1,2.5);
@@ -179,6 +180,8 @@ function hitPipes(){
 /* kind: 0 przegrana, 1 easter egg (64, tylko raz), 2 koniec gry (999, za kazdym razem) */
 function finish(kind){
   var prev=S.st;S.st=kind===1?4:(kind===2?5:3);
+  if(kind===1)ev('easter-egg-64','Easter egg 64');
+  if(kind===2)ev('koniec-gry-999','Koniec gry 999');
   if(S.score>S.rec){S.rec=S.score;S.newrec=1}
   if(kind===1){S.master=1;S.newrec=1}
   save();stChanged(prev);ui();
@@ -201,7 +204,7 @@ function advance(fdt){
   while(acc>=h&&S.st===2){step(h);acc-=h}
 }
 function flap(){
-  if(S.st===1){S.st=2;S.vy=FLAP;acc=0;stChanged(1);ui()}
+  if(S.st===1){S.st=2;S.vy=FLAP;acc=0;ev('start-gry','Start gry');stChanged(1);ui()}
   else if(S.st===2)S.vy=FLAP;
 }
 function go(){if(S.st===2)return;var p=S.st;resetRound();S.st=1;stChanged(p);ui()}
@@ -327,6 +330,7 @@ requestAnimationFrame(draw);
 (function(){
   if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
   var b=document.getElementById('inst'),dp=null;
+  function ev(n,t){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:n,title:t,event:true})}catch(e){}}
   var std=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
   if(!b||std)return;
   var ua=navigator.userAgent,
@@ -336,8 +340,9 @@ requestAnimationFrame(draw);
       safariMac=/Macintosh/.test(ua)&&/Safari/.test(ua)&&!/Chrome|Chromium|Edg|OPR/.test(ua)&&!ios;
   b.style.display='block';
   addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e});
-  addEventListener('appinstalled',function(){b.style.display='none'});
+  addEventListener('appinstalled',function(){ev('zainstalowano','Gra zainstalowana');b.style.display='none'});
   b.onclick=function(){
+    ev('klik-zainstaluj','Klik Zainstaluj gre');
     if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;b.style.display='none'});return}
     if(ios)alert('Na iPhonie i iPadzie: kliknij przycisk Udostępnij (kwadrat ze strzałką), potem „Dodaj do ekranu głównego”.');
     else if(ff&&android)alert('W Firefoksie: kliknij menu (trzy kropki), potem „Zainstaluj” albo „Dodaj do ekranu głównego”.');
@@ -347,4 +352,5 @@ requestAnimationFrame(draw);
   };
 })();
 </script>
+<script data-goatcounter="https://zidofi.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>
