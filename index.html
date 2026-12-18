@@ -39,7 +39,11 @@ p{margin:calc(var(--u)*4) 0 calc(var(--u)*12);font-size:calc(var(--u)*16);line-h
 .lbl{font-size:calc(var(--u)*13);font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin:calc(var(--u)*12) 0 0}
 .nr{background:#e9f6c8;border-radius:calc(var(--u)*14);padding:calc(var(--u)*8) calc(var(--u)*10);margin:calc(var(--u)*8) 0 0;font-size:calc(var(--u)*15);display:none}
 .nr.on{display:block}
-#rec{position:absolute;top:calc(var(--u)*12);right:calc(var(--u)*12);z-index:3;border:0;font:inherit;color:var(--ink);background:rgba(255,254,236,.8);border-radius:calc(var(--u)*14);padding:calc(var(--u)*5) calc(var(--u)*12);text-align:center;min-width:calc(var(--u)*74);box-shadow:0 calc(var(--u)*2) calc(var(--u)*8) rgba(90,120,40,.25)}
+#rec,#lang{position:absolute;top:calc(var(--u)*12);right:calc(var(--u)*12);z-index:3;border:0;font:inherit;color:var(--ink);background:rgba(255,254,236,.8);border-radius:calc(var(--u)*14);padding:calc(var(--u)*5) calc(var(--u)*12);text-align:center;min-width:calc(var(--u)*74);box-shadow:0 calc(var(--u)*2) calc(var(--u)*8) rgba(90,120,40,.25)}
+#lang{right:auto;left:calc(var(--u)*12)}
+#lang svg{display:block;width:calc(var(--u)*32);height:calc(var(--u)*32);margin:0 auto}
+#lang b{display:block;font-size:calc(var(--u)*14);letter-spacing:.08em;line-height:1.1}
+p.sm{font-size:calc(var(--u)*13.5)}
 #rec small{display:block;font-size:calc(var(--u)*10);font-weight:800;letter-spacing:.1em;opacity:.7}
 #rec b{font-size:calc(var(--u)*25);line-height:1}
 #rec svg{width:calc(var(--u)*42);height:calc(var(--u)*34);display:none}
@@ -49,35 +53,40 @@ p{margin:calc(var(--u)*4) 0 calc(var(--u)*12);font-size:calc(var(--u)*16);line-h
 #toast.on{opacity:1}
 .crown{width:calc(var(--u)*80);height:calc(var(--u)*64);margin:0 auto}
 </style></head><body>
-<h1 class="sr">Flappy OFI</h1><noscript>Flappy OFI wymaga włączonego JavaScriptu.</noscript>
+<h1 class="sr">Flappy OFI</h1><noscript>Flappy OFI: JavaScript / JavaScript / JavaScript</noscript>
 <div id="wrap"><div id="stage">
 <canvas id="cv"></canvas>
-<button id="rec" type="button"><small>REKORD</small><b id="recn">0</b>
+<button id="lang" type="button" aria-label="Język / Language / Lingua"><svg viewBox="0 0 24 24" fill="none" stroke="#3f5a2a" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3 3 16.500 0 19M12 2.5c-3 3-3 16.500 0 19"/></svg><b id="langc">PL</b></button>
+<button id="rec" type="button"><small data-i18n="recLbl">REKORD</small><b id="recn">0</b>
 <svg viewBox="0 0 48 38"><path d="M4 32 L2 10 L13 19 L24 4 L35 19 L46 10 L44 32 Z" fill="#f7cf3a" stroke="#c99a12" stroke-width="2.5" stroke-linejoin="round"/><rect x="4" y="32" width="40" height="5" rx="2" fill="#e8b92a" stroke="#c99a12" stroke-width="2"/><circle cx="24" cy="4" r="2.6" fill="#ff9aa8"/><circle cx="2" cy="10" r="2.4" fill="#ff9aa8"/><circle cx="46" cy="10" r="2.4" fill="#ff9aa8"/></svg></button>
 
-<div class="ov" id="menu"><div class="card"><img class="logo" src="logo.png" alt=""><h1>Flappy OFI</h1><p>Wybierz poziom trudności</p>
-<div class="chips"><button class="chip" data-d="0">Łatwy</button><button class="chip" data-d="1">Średni</button><button class="chip" data-d="2">Trudny</button></div>
-<button class="btn" id="go1">Zagraj</button><button class="btn alt" id="inst" style="display:none">Zainstaluj grę</button></div></div>
+<div class="ov" id="menu"><div class="card"><img class="logo" src="logo.png" alt=""><h1>Flappy OFI</h1><p data-i18n="choose"></p>
+<div class="chips"><button class="chip" data-d="0" data-i18n="easy"></button><button class="chip" data-d="1" data-i18n="medium"></button><button class="chip" data-d="2" data-i18n="hard"></button></div>
+<button class="btn" id="go1" data-i18n="play"></button><button class="btn alt" id="inst" style="display:none" data-i18n="install"></button></div></div>
 
-<div class="ov" id="lost"><div class="card"><h1>Niestety przegrałeś</h1><p>ale możesz spróbować ponownie.</p>
-<div class="big">Wynik: <span id="lscore">0</span></div>
-<div class="nr" id="nr">Nowy rekord! Zapisał się sam, możesz też pobrać plik.<button class="btn alt" id="lDl">Pobierz rekord</button></div>
-<button class="btn" id="go2">Spróbuj jeszcze raz</button>
-<div class="lbl">Poziom trudności</div>
-<div class="chips"><button class="chip" data-d="0">Łatwy</button><button class="chip" data-d="1">Średni</button><button class="chip" data-d="2">Trudny</button></div></div></div>
+<div class="ov" id="lost"><div class="card"><h1 data-i18n="lostT"></h1><p data-i18n="lostS"></p>
+<div class="big"><span data-i18n="score"></span> <span id="lscore">0</span></div>
+<div class="nr" id="nr" data-i18n="newRec"></div>
+<button class="btn alt" id="lDl" data-i18n="dlRec"></button>
+<button class="btn" id="go2" data-i18n="again"></button>
+<div class="lbl" data-i18n="level"></div>
+<div class="chips"><button class="chip" data-d="0" data-i18n="easy"></button><button class="chip" data-d="1" data-i18n="medium"></button><button class="chip" data-d="2" data-i18n="hard"></button></div></div></div>
 
 <div class="ov" id="sheepov"><img id="sheepimg" alt="OFI" src="sheep.jpg"></div>
 
 <div class="ov" id="master"><div class="card"><svg class="crown" viewBox="0 0 48 38"><path d="M4 32 L2 10 L13 19 L24 4 L35 19 L46 10 L44 32 Z" fill="#f7cf3a" stroke="#c99a12" stroke-width="2.5" stroke-linejoin="round"/><rect x="4" y="32" width="40" height="5" rx="2" fill="#e8b92a" stroke="#c99a12" stroke-width="2"/><circle cx="24" cy="4" r="2.6" fill="#ff9aa8"/><circle cx="2" cy="10" r="2.4" fill="#ff9aa8"/><circle cx="46" cy="10" r="2.4" fill="#ff9aa8"/></svg>
-<h1>Gratulacje!</h1><p>Osiągnąłeś poziom mistrzowski.</p>
-<button class="btn alt" id="mDl">Pobierz plik rekordu</button><button class="btn" id="go3">Zagraj jeszcze raz</button></div></div>
+<h1 data-i18n="congrats"></h1><p data-i18n="masterS"></p>
+<button class="btn alt" id="mDl" data-i18n="dlFile"></button><button class="btn" id="go3" data-i18n="playAgain"></button></div></div>
 
 <div class="ov" id="endov"><div class="card"><svg class="crown" viewBox="0 0 48 38"><path d="M4 32 L2 10 L13 19 L24 4 L35 19 L46 10 L44 32 Z" fill="#f7cf3a" stroke="#c99a12" stroke-width="2.5" stroke-linejoin="round"/><rect x="4" y="32" width="40" height="5" rx="2" fill="#e8b92a" stroke="#c99a12" stroke-width="2"/><circle cx="24" cy="4" r="2.6" fill="#ff9aa8"/><circle cx="2" cy="10" r="2.4" fill="#ff9aa8"/><circle cx="46" cy="10" r="2.4" fill="#ff9aa8"/></svg>
-<h1>Gratulacje!</h1><p>Ukończyłeś grę. To było prawie niemożliwe, ale tobie się to udało!</p>
-<button class="btn alt" id="eDl">Pobierz plik rekordu</button><button class="btn" id="go4">Zagraj jeszcze raz</button></div></div>
+<h1 data-i18n="congrats"></h1><p data-i18n="endS"></p>
+<button class="btn alt" id="eDl" data-i18n="dlFile"></button><button class="btn" id="go4" data-i18n="playAgain"></button></div></div>
 
-<div class="ov" id="recmenu"><div class="card"><h1>Rekord</h1><p>Rekord zapisuje się sam w tej przeglądarce. Plik przyda się, żeby przenieść go na inny telefon.</p>
-<button class="btn" id="bDl">Pobierz</button><button class="btn" id="bUp">Wgraj</button><button class="btn red" id="bReset">Reset</button><button class="btn alt" id="bClose">Zamknij</button></div></div>
+<div class="ov" id="recmenu"><div class="card"><h1 data-i18n="recT"></h1><p class="sm" data-i18n="recNote"></p>
+<button class="btn" id="bDl" data-i18n="dl"></button><button class="btn" id="bUp" data-i18n="up"></button><button class="btn red" id="bReset" data-i18n="reset"></button><button class="btn alt" id="bClose" data-i18n="close"></button></div></div>
+
+<div class="ov" id="langmenu"><div class="card"><h1 data-i18n="langT"></h1>
+<button class="btn lopt" data-l="pl">Polski</button><button class="btn lopt" data-l="en">English</button><button class="btn lopt" data-l="it">Italiano</button><button class="btn alt" id="lClose" data-i18n="close"></button></div></div>
 
 <div id="toast"></div>
 </div></div>
@@ -95,9 +104,30 @@ var bird=new Image();bird.src='bird.webp';
 var bird2=new Image();bird2.src='bird2.webp';
 var S={st:0,score:0,rec:0,master:0,newrec:0,diff:1,y:H*.42,vy:0,gap:GAPS[1],spd:SPEED[1],pipes:[]};
 var tS=0,lostShown=false,masterCard=false,tmr=null,toastT=null,scroll=0,lastNow=0,acc=0,ly=0,lvy=0,ang=0,ovAt=0;
-var OVS=['menu','lost','sheepov','master','endov','recmenu'];
+var OVS=['menu','lost','sheepov','master','endov','recmenu','langmenu'];
 function ev(n,t){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:n,title:t,event:true})}catch(e){}}
 
+var TR={"pl":{"recLbl":"REKORD","choose":"Wybierz poziom trudności","easy":"Łatwy","medium":"Średni","hard":"Trudny","play":"Zagraj","install":"Zainstaluj grę","lostT":"Niestety przegrałeś","lostS":"ale możesz spróbować ponownie.","score":"Wynik:","newRec":"Nowy rekord! Zapisał się sam, możesz też pobrać plik.","dlRec":"Pobierz rekord","again":"Spróbuj jeszcze raz","level":"Poziom trudności","congrats":"Gratulacje!","masterS":"Osiągnąłeś poziom mistrzowski.","dlFile":"Pobierz plik rekordu","playAgain":"Zagraj jeszcze raz","endS":"Ukończyłeś grę. To było prawie niemożliwe, ale tobie się to udało!","recT":"Rekord","recNote":"Rekord zapisuje się sam w danych witryn tej przeglądarki (to nie są ciasteczka). Przeglądarki zwykle usuwają je razem z ciasteczkami, więc jeśli masz włączone automatyczne usuwanie ciasteczek i danych witryn albo czyścisz je ręcznie, najpierw pobierz plik rekordu, a potem go wgraj. Plik przyda się też do przeniesienia rekordu na inny telefon.","dl":"Pobierz","up":"Wgraj","reset":"Reset","close":"Zamknij","langT":"Język","tDl":"Pobrano plik rekordu","tLoaded":"Wczytano rekord","tBad":"Nieprawidłowy plik","tReset":"Rekord wyzerowany","cf":"Na pewno wyzerować rekord?","cfM":"Na pewno wyzerować rekord? Stracisz też koronę i poziom mistrzowski.","hint":"Dotknij, aby lecieć","hIos":"Na iPhonie i iPadzie: kliknij przycisk Udostępnij (kwadrat ze strzałką), potem „Dodaj do ekranu głównego”.","hFfA":"W Firefoksie: kliknij menu (trzy kropki), potem „Zainstaluj” albo „Dodaj do ekranu głównego”.","hFfD":"Firefox na komputerze nie pozwala zainstalować gry jako aplikacji. Graj w tej karcie albo dodaj stronę do zakładek (Ctrl+D).","hSaf":"W Safari na Macu: menu Plik, potem „Dodaj do Docka”.","hGen":"Otwórz menu przeglądarki (trzy kropki) i wybierz „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”. Na komputerze szukaj ikonki instalacji w pasku adresu."},"en":{"recLbl":"RECORD","choose":"Choose a difficulty level","easy":"Easy","medium":"Medium","hard":"Hard","play":"Play","install":"Install the game","lostT":"Unfortunately, you lost","lostS":"but you can try again.","score":"Score:","newRec":"New record! It was saved automatically, you can also download the file.","dlRec":"Download record","again":"Try again","level":"Difficulty","congrats":"Congratulations!","masterS":"You have reached master level.","dlFile":"Download record file","playAgain":"Play again","endS":"You finished the game. It was almost impossible, but you did it!","recT":"Record","recNote":"Your record is saved automatically in this browser's site data (it is not a cookie). Browsers usually delete it together with cookies, so if automatic deletion of cookies and site data is turned on, or you clear them by hand, download the record file first and upload it afterwards. The file also lets you move your record to another phone.","dl":"Download","up":"Upload","reset":"Reset","close":"Close","langT":"Language","tDl":"Record file downloaded","tLoaded":"Record loaded","tBad":"Invalid file","tReset":"Record reset","cf":"Really reset the record?","cfM":"Really reset the record? You will also lose the crown and master level.","hint":"Tap to fly","hIos":"On iPhone and iPad: tap the Share button (square with an arrow), then “Add to Home Screen”.","hFfA":"In Firefox: open the menu (three dots), then “Install” or “Add to Home screen”.","hFfD":"Firefox on a computer cannot install the game as an app. Play in this tab or bookmark the page (Ctrl+D).","hSaf":"In Safari on Mac: File menu, then “Add to Dock”.","hGen":"Open the browser menu (three dots) and choose “Install app” or “Add to Home screen”. On a computer, look for the install icon in the address bar."},"it":{"recLbl":"RECORD","choose":"Scegli il livello di difficoltà","easy":"Facile","medium":"Medio","hard":"Difficile","play":"Gioca","install":"Installa il gioco","lostT":"Purtroppo hai perso","lostS":"ma puoi riprovare.","score":"Punteggio:","newRec":"Nuovo record! Si è salvato da solo, puoi anche scaricare il file.","dlRec":"Scarica il record","again":"Riprova","level":"Livello di difficoltà","congrats":"Congratulazioni!","masterS":"Hai raggiunto il livello maestro.","dlFile":"Scarica il file del record","playAgain":"Gioca ancora","endS":"Hai finito il gioco. Era quasi impossibile, ma ce l'hai fatta!","recT":"Record","recNote":"Il record si salva da solo nei dati dei siti web di questo browser (non sono cookie). I browser di solito li eliminano insieme ai cookie, quindi se hai attivato l'eliminazione automatica di cookie e dati dei siti, o li cancelli a mano, scarica prima il file del record e caricalo di nuovo dopo. Il file serve anche per spostare il record su un altro telefono.","dl":"Scarica","up":"Carica","reset":"Azzera","close":"Chiudi","langT":"Lingua","tDl":"File del record scaricato","tLoaded":"Record caricato","tBad":"File non valido","tReset":"Record azzerato","cf":"Vuoi davvero azzerare il record?","cfM":"Vuoi davvero azzerare il record? Perderai anche la corona e il livello maestro.","hint":"Tocca per volare","hIos":"Su iPhone e iPad: tocca il pulsante Condividi (quadrato con la freccia), poi «Aggiungi alla schermata Home».","hFfA":"In Firefox: apri il menu (tre puntini), poi «Installa» oppure «Aggiungi alla schermata Home».","hFfD":"Firefox sul computer non permette di installare il gioco come app. Gioca in questa scheda oppure aggiungi la pagina ai segnalibri (Ctrl+D).","hSaf":"In Safari su Mac: menu File, poi «Aggiungi al Dock».","hGen":"Apri il menu del browser (tre puntini) e scegli «Installa app» oppure «Aggiungi alla schermata Home». Sul computer cerca l'icona di installazione nella barra degli indirizzi."}},LANG='pl';
+function tr(k){return(TR[LANG]&&TR[LANG][k])||TR.pl[k]||k}
+window.ofiT=tr;
+function menuOpen(){return $('recmenu').classList.contains('on')||$('langmenu').classList.contains('on')}
+function detectLang(){
+  var s=null;try{s=localStorage.getItem('ofi-lang')}catch(e){}
+  if(s&&TR[s])return s;
+  var a=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'pl'];
+  for(var i=0;i<a.length;i++){var n=(a[i]+'').slice(0,2).toLowerCase();if(n==='pl'||n==='en'||n==='it')return n}
+  return 'pl';
+}
+function applyLang(){
+  document.documentElement.lang=LANG;
+  var e=document.querySelectorAll('[data-i18n]');
+  for(var i=0;i<e.length;i++)e[i].textContent=tr(e[i].getAttribute('data-i18n'));
+  $('langc').textContent=LANG.toUpperCase();
+  var o=document.querySelectorAll('.lopt');
+  for(i=0;i<o.length;i++){var on=o[i].getAttribute('data-l')===LANG;o[i].classList.toggle('alt',!on)}
+}
+function evLoad(n,t,k){if(window.goatcounter&&window.goatcounter.count)ev(n,t);else if(k<4)setTimeout(function(){evLoad(n,t,k+1)},1000)}
+function setLang(l){if(!TR[l])return;if(l!==LANG)ev('zmiana-jezyka-'+l,'Zmiana jezyka '+l.toUpperCase());LANG=l;try{localStorage.setItem('ofi-lang',l)}catch(e){}applyLang();ui()}
 function layout(){
   var s=Math.min(innerWidth/W,innerHeight/H,1.8),w=W*s,h=H*s,d=Math.min(window.devicePixelRatio||1,2.5);
   stage.style.width=w+'px';stage.style.height=h+'px';
@@ -108,7 +138,6 @@ addEventListener('resize',layout);layout();
 function show(id){OVS.forEach(function(o){$(o).classList.toggle('on',o===id)});ovAt=performance.now()}
 function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on')},2200)}
 
-/* ---------- rekord: zapis w przegladarce + plik 88 znakow ---------- */
 var KEY=[153, 108, 100, 137, 210, 218, 169, 122, 61, 158, 247, 160, 69, 92, 200, 51];
 function save(){try{localStorage.setItem('ofi',JSON.stringify([S.rec,S.master?1:0,S.diff]))}catch(e){}}
 function load(){
@@ -137,7 +166,7 @@ function b64d(s){var b=atob(s.replace(/-/g,'+').replace(/_/g,'/')),a=[];for(var 
 function download(){
   var txt='OFI1'+b64e(pack()),b=new Blob([txt],{type:'application/json'}),a=document.createElement('a');
   a.href=URL.createObjectURL(b);a.download='OFI_rekord.json';document.body.appendChild(a);a.click();a.remove();
-  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);toast('Pobrano plik rekordu');
+  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);toast(tr('tDl'));
 }
 function importText(s){
   s=(s||'').trim();var a=null,ok=s.length===88&&s.substr(0,4)==='OFI1';
@@ -148,12 +177,11 @@ function importText(s){
     if(d===0){var k=stream(a.slice(0,8)),pt=[];for(i=0;i<6;i++)pt.push(a[8+i]^k[i]);
       var rec=pt[2]|(pt[3]<<8);
       if(pt[0]===79&&pt[1]===70&&rec<=MAXS&&pt[5]<=2){
-        S.rec=rec;S.master=(rec>=EGG||pt[4]===1)?1:0;S.diff=pt[5];S.newrec=0;resetRound();save();ui();toast('Wczytano rekord');return}}
+        S.rec=rec;S.master=(rec>=EGG||pt[4]===1)?1:0;S.diff=pt[5];S.newrec=0;resetRound();save();ui();toast(tr('tLoaded'));return}}
   }
-  toast('Nieprawidłowy plik');
+  toast(tr('tBad'));
 }
 
-/* ---------- gra (to samo co na plytce) ---------- */
 function frand(a,b){return a+Math.random()*(b-a)}
 function fillPipes(){
   var gap=GAPS[S.diff],lo=gap/2+45,hi=GROUND-gap/2-45,P=S.pipes;
@@ -177,7 +205,6 @@ function hitPipes(){
   }
   return false;
 }
-/* kind: 0 przegrana, 1 easter egg (64, tylko raz), 2 koniec gry (999, za kazdym razem) */
 function finish(kind){
   var prev=S.st;S.st=kind===1?4:(kind===2?5:3);
   if(kind===1)ev('easter-egg-64','Easter egg 64');
@@ -210,7 +237,6 @@ function flap(){
 function go(){if(S.st===2)return;var p=S.st;resetRound();S.st=1;stChanged(p);ui()}
 function setDiff(d){if(S.st===2)return;S.diff=d;resetRound();save();ui()}
 
-/* ---------- ekrany ---------- */
 function stChanged(prev){
   clearTimeout(tmr);lostShown=false;masterCard=false;
   if(S.st===3){ly=S.y;lvy=S.vy;tmr=setTimeout(function(){lostShown=true;ui()},1000)}
@@ -218,7 +244,7 @@ function stChanged(prev){
   sync();
 }
 function sync(){
-  if($('recmenu').classList.contains('on'))return;
+  if(menuOpen())return;
   var o=null;
   if(S.st===0)o='menu';
   else if(S.st===3&&lostShown)o='lost';
@@ -228,13 +254,12 @@ function sync(){
   if(cur!==o)show(o);
 }
 function ui(){
-  $('recn').textContent=S.master?('00'+S.rec).slice(-3):S.rec;$('rec').classList.toggle('m',!!S.master);$('bReset').style.display=S.master?'none':'block';
+  $('recn').textContent=S.master?('00'+S.rec).slice(-3):S.rec;$('rec').classList.toggle('m',!!S.master);
   $('lscore').textContent=S.score;$('nr').classList.toggle('on',!!S.newrec);
   var c=document.querySelectorAll('.chip');for(var i=0;i<c.length;i++)c[i].classList.toggle('sel',+c[i].getAttribute('data-d')===S.diff);
   sync();
 }
 
-/* ---------- sterowanie ---------- */
 var chips=document.querySelectorAll('.chip');
 for(var ci=0;ci<chips.length;ci++)chips[ci].onclick=function(){setDiff(+this.getAttribute('data-d'))};
 $('go1').onclick=go;$('go2').onclick=go;$('go3').onclick=go;$('go4').onclick=go;
@@ -242,6 +267,10 @@ $('lDl').onclick=$('mDl').onclick=$('eDl').onclick=download;
 $('bDl').onclick=function(){download();show(null);sync()};
 $('rec').onclick=function(){if(S.st===2)return;show('recmenu')};
 $('bClose').onclick=function(){show(null);sync()};
+$('lang').onclick=function(){if(S.st===2)return;show('langmenu')};
+$('lClose').onclick=function(){show(null);sync()};
+var lo=document.querySelectorAll('.lopt');
+for(var li=0;li<lo.length;li++)lo[li].onclick=function(){setLang(this.getAttribute('data-l'));show(null);sync()};
 $('bUp').onclick=function(){$('fi').value='';$('fi').click()};
 $('fi').onchange=function(){
   var f=this.files&&this.files[0];if(!f)return;
@@ -249,7 +278,7 @@ $('fi').onchange=function(){
   show(null);sync();
 };
 $('bReset').onclick=function(){
-  if(!S.master&&confirm('Na pewno wyzerować rekord?')){S.rec=0;S.newrec=0;save();ui();toast('Rekord wyzerowany')}
+  if(confirm(S.master?tr('cfM'):tr('cf'))){S.rec=0;S.master=0;S.newrec=0;save();ui();toast(tr('tReset'))}
   show(null);sync();
 };
 cv.addEventListener('pointerdown',function(e){e.preventDefault();flap()});
@@ -258,12 +287,11 @@ addEventListener('keydown',function(e){
   var k=e.code;if(k!=='Space'&&k!=='ArrowUp'&&k!=='KeyW')return;
   e.preventDefault();
   if(S.st===1||S.st===2){flap();return}
-  if(e.repeat||performance.now()-ovAt<700||$('recmenu').classList.contains('on'))return;
+  if(e.repeat||performance.now()-ovAt<700||menuOpen())return;
   if(S.st===0||S.st===5||(S.st===3&&lostShown)||(S.st===4&&masterCard))go();
 });
-load();resetRound();ui();
+LANG=detectLang();applyLang();evLoad('jezyk-'+LANG,'Jezyk '+LANG.toUpperCase(),0);load();resetRound();ui();
 
-/* ---------- tlo: liscie jak na etykietach ---------- */
 var seed=7;function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
 var leaves=[],GREENS=[[88,48,56],[92,45,63],[98,50,68],[84,44,50],[100,55,74]];
 for(var i=0;i<84;i++){var g=GREENS[Math.floor(rnd()*GREENS.length)];
@@ -301,7 +329,6 @@ function drawGround(sc){
   cx.fillStyle='#86bf4e';cx.fillRect(0,H-12,W,12);
 }
 
-/* ---------- rysowanie ---------- */
 function draw(now){
   requestAnimationFrame(draw);
   var fdt=Math.min(Math.max((now-lastNow)/1000,0),.05);lastNow=now;advance(fdt);
@@ -322,14 +349,14 @@ function draw(now){
   cx.restore();
   cx.textAlign='center';
   if(st>=1&&st<=3){cx.font='800 56px "Trebuchet MS","Segoe UI",sans-serif';cx.lineJoin='round';cx.lineWidth=8;cx.strokeStyle='#7aa84a';cx.strokeText(S.score,W/2,96);cx.fillStyle='#fff';cx.fillText(S.score,W/2,96)}
-  if(st===1){cx.font='800 21px "Trebuchet MS","Segoe UI",sans-serif';cx.fillStyle='#3f5a2a';cx.globalAlpha=.65+.35*Math.sin(t*4);cx.fillText('Dotknij, aby lecieć',W/2,H*.42+82);cx.globalAlpha=1}
+  if(st===1){cx.font='800 21px "Trebuchet MS","Segoe UI",sans-serif';cx.fillStyle='#3f5a2a';cx.globalAlpha=.65+.35*Math.sin(t*4);cx.fillText(tr('hint'),W/2,H*.42+82);cx.globalAlpha=1}
 }
 requestAnimationFrame(draw);
 })();
 </script><script>
 (function(){
   if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
-  var b=document.getElementById('inst'),dp=null;
+  var b=document.getElementById('inst'),dp=null,T=function(k){return window.ofiT?window.ofiT(k):k};
   function ev(n,t){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:n,title:t,event:true})}catch(e){}}
   var std=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
   if(!b||std)return;
@@ -344,11 +371,11 @@ requestAnimationFrame(draw);
   b.onclick=function(){
     ev('klik-zainstaluj','Klik Zainstaluj gre');
     if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;b.style.display='none'});return}
-    if(ios)alert('Na iPhonie i iPadzie: kliknij przycisk Udostępnij (kwadrat ze strzałką), potem „Dodaj do ekranu głównego”.');
-    else if(ff&&android)alert('W Firefoksie: kliknij menu (trzy kropki), potem „Zainstaluj” albo „Dodaj do ekranu głównego”.');
-    else if(ff)alert('Firefox na komputerze nie pozwala zainstalować gry jako aplikacji. Graj w tej karcie albo dodaj stronę do zakładek (Ctrl+D).');
-    else if(safariMac)alert('W Safari na Macu: menu Plik, potem „Dodaj do Docka”.');
-    else alert('Otwórz menu przeglądarki (trzy kropki) i wybierz „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”. Na komputerze szukaj ikonki instalacji w pasku adresu.');
+    if(ios)alert(T('hIos'));
+    else if(ff&&android)alert(T('hFfA'));
+    else if(ff)alert(T('hFfD'));
+    else if(safariMac)alert(T('hSaf'));
+    else alert(T('hGen'));
   };
 })();
 </script>
