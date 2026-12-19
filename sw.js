@@ -1,6 +1,6 @@
-const V = 'ofi-v6';
+const V = 'ofi-v8';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'bird.webp', 'bird2.webp', 'sheep.jpg', 'logo.png',
-  'favicon.ico', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
+  'favicon.ico', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'Itim-Regular.woff2', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
