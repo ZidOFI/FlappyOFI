@@ -2,18 +2,20 @@
 <html lang="pl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Flappy OFI</title>
-<meta name="robots" content="index,follow,nosnippet">
+<meta name="robots" content="index,follow">
+<meta name="description" content="Darmowa gra zręcznościowa z owieczką OFI.">
 <link rel="canonical" href="https://flappyofi.pl/">
-<link rel="icon" href="favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#fff89c">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Flappy OFI">
-<meta property="og:type" content="website"><meta property="og:title" content="Flappy OFI"><meta property="og:url" content="https://flappyofi.pl/"><meta property="og:image" content="https://flappyofi.pl/logo.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Flappy OFI","url":"https://flappyofi.pl/"}</script>
+<meta property="og:type" content="website"><meta property="og:title" content="Flappy OFI"><meta property="og:description" content="Darmowa gra zręcznościowa z owieczką OFI."><meta property="og:url" content="https://flappyofi.pl/"><meta property="og:image" content="https://flappyofi.pl/logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Flappy OFI","url":"https://flappyofi.pl/","description":"Darmowa gra zręcznościowa z owieczką OFI."}</script>
 <link rel="preload" href="Itim-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Itim;src:url(Itim-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:block}
@@ -56,8 +58,8 @@ p.sm{font-size:calc(var(--u)*13.5)}
 #toast.on{opacity:1}
 .crown{width:calc(var(--u)*80);height:calc(var(--u)*64);margin:0 auto}
 </style></head><body>
-<h1 class="sr">Flappy OFI</h1><noscript>Flappy OFI: JavaScript / JavaScript / JavaScript</noscript>
-<div id="wrap"><div id="stage">
+<h1 class="sr">Flappy OFI</h1><div data-nosnippet><noscript>Flappy OFI: JavaScript / JavaScript / JavaScript</noscript></div>
+<div id="wrap" data-nosnippet><div id="stage">
 <canvas id="cv"></canvas>
 <button id="lang" type="button" aria-label="Język / Language / Lingua"><svg viewBox="0 0 24 24" fill="none" stroke="#3f5a2a" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3 3 16.500 0 19M12 2.5c-3 3-3 16.500 0 19"/></svg><b id="langc">PL</b></button>
 <button id="rec" type="button"><small data-i18n="recLbl">REKORD</small><b id="recn">0</b>

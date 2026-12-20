@@ -1,4 +1,4 @@
-const V = 'ofi-v8';
+const V = 'ofi-v10';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'bird.webp', 'bird2.webp', 'sheep.jpg', 'logo.png',
   'favicon.ico', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'Itim-Regular.woff2', 'apple-touch-icon.png'];
 
